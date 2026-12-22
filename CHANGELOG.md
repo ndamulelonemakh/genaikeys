@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.0rc6] - 2026-12-22
+
+### Security
+- Raise the minimum `cryptography` version to 50.0.0. Older versions have known HIGH severity advisories, including CVE-2026-69247, CVE-2026-69249 and CVE-2026-26007.
+- Raise the minimum `pydantic-settings` version to 2.14.2 (CVE-2026-58203).
+
 ## [0.1.0rc3] - Unreleased
 
 ### Added
