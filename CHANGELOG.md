@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0rc6] - 2026-12-22
 
 ### Security
+- Require `certifi` 2026.10.18 or later. Older versions trust root CAs with compromised keys (GHSA-6q48-6c7w-9gw2, CRITICAL).
 - Raise the minimum `cryptography` version to 50.0.0. Older versions have known HIGH severity advisories, including CVE-2026-69247, CVE-2026-69249 and CVE-2026-26007.
 - Raise the minimum `pydantic-settings` version to 2.14.2 (CVE-2026-58203).
 

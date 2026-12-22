@@ -31,6 +31,7 @@ classifiers = [
     "Topic :: Security",
 ]
 dependencies = [
+    "certifi>=2026.10.18",
     "cryptography>=50.0.0",
     "azure-identity>=1.25.0",
     "azure-keyvault-secrets>=4.10.0",
