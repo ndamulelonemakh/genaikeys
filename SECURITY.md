@@ -4,8 +4,8 @@
 
 | Version | Supported |
 |---------|-----------|
-| 1.0.x   | ✅        |
-| < 1.0   | ❌        |
+| Latest release on [PyPI](https://pypi.org/project/genaikeys/) | ✅ |
+| All older releases | ❌ |
 
 ## Reporting a Vulnerability
 
@@ -56,9 +56,9 @@ Mitigations outside the scope of this library:
 - Avoid core dump generation in production (`ulimit -c 0`).
 - Use short `cache_duration` values and call `sk.clear()` proactively when a secret is no longer needed.
 
-**Process-wide singleton**
+**Untrusted code in the same process**
 
-`GenAIKeys` is a singleton. Any code running in the same Python interpreter that obtains a reference (e.g. via `from genaikeys import GenAIKeys; sk = GenAIKeys()`) can retrieve any cached secret. Do not run untrusted third-party code in the same interpreter as a `GenAIKeys` instance.
+Each `GenAIKeys` instance has its own private cache, but this is not a security boundary. Any code running in the same Python interpreter can obtain a reference to an instance and read its cached secrets, or create a new instance with the same cloud credentials. Do not run untrusted third-party code in the same interpreter as a `GenAIKeys` instance.
 
 **Backend plugin trust**
 

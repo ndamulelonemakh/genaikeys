@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Raise the minimum `cryptography` version to 50.0.2. Older versions have known HIGH severity advisories, including CVE-2026-69247, CVE-2026-69249 and CVE-2026-26007, or bundle an affected OpenSSL version.
 - Raise the minimum `pydantic-settings` version to 2.16.3 (CVE-2026-58203 and a related symlink fix in the default secrets source).
 
-## [0.1.0rc3] - Unreleased
+## [0.1.0rc5] - 2026-04-20
 
 ### Added
 - `genaikeys` CLI with a `fill` subcommand that populates `.env` / `.env.example` files from a vault, e.g. `genaikeys fill .env --keyvault https://my-kv.vault.azure.net`. Supports `--backend {azure,aws,gcp}`, `--overwrite`, `--dry-run`, `--strict`, and `--output` (#1).
@@ -32,39 +32,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SingletonMeta` metaclass on `GenAIKeys`.
 - Stray `del os.environ[secret_name]` call inside `invalidate_cache` (dead code).
 
-## [1.0.0] - 2026-04-20
+## [0.1.0rc4] - 2026-04-20
 
-First GA release.
+README changes only.
+
+## [0.1.0rc3] - 2026-04-20
+
+Earlier versions of this changelog listed these changes under 0.1.0 and 1.0.0. Neither version was published.
 
 ### Added
+- Unit test suite covering caching, singleton, thread-safety, and all factory methods
+- CI workflow (`.github/workflows/ci.yml`)
+- `ruff format --check` enforcement in CI pipeline
 - `SECURITY.md` with responsible disclosure policy
 - `CODE_OF_CONDUCT.md` (Contributor Covenant v2.1)
 - GitHub issue templates (bug report, feature request) and PR template
 - `.github/CODEOWNERS` for automated review assignment
 - `.github/dependabot.yml` for automated dependency updates
 - `.pre-commit-config.yaml` with ruff lint, ruff format, and standard hooks
-- `tox.ini` for multi-Python testing (3.10, 3.11, 3.12)
-- `poetry.toml` for consistent local development
+- `tox.ini` for multi-Python testing (3.11, 3.12, 3.13)
+- Coverage threshold (80%)
 - `.vscode/settings.json` with format-on-save and ruff integration
 - `docs/` folder with configuration guide and custom backend documentation
-- `ruff format --check` enforcement in CI pipeline
-- Coverage threshold (80%) in pytest configuration
-- Additional tests for error handling and plugin interface
 
 ### Changed
-- Bumped version from 0.1.0 to 1.0.0
-
-## [0.1.0] - 2026-03-16
-
-First stable release.
-
-### Added
-- Azure Key Vault, AWS Secrets Manager, and Google Secret Manager backends
-- In-memory caching with configurable TTL and thread-safe invalidation
-- Singleton `SecretKeeper` with convenience methods for OpenAI, Anthropic, and Gemini
-- Extensible `SecretManagerPlugin` base class for custom backends
-- Unit test suite covering caching, singleton, thread-safety, and all factory methods
-- CI workflow (`.github/workflows/ci.yml`) running tests on Python 3.10–3.12
+- **BREAKING:** Renamed `SecretKeeper` to `GenAIKeys`.
+- **BREAKING:** Dropped support for Python 3.10.
 - Publish workflow now requires tests to pass before building
 
 ### Fixed
@@ -72,3 +65,17 @@ First stable release.
 - Typo `MANGED_IDENTITY_CLIENT_ID` → `MANAGED_IDENTITY_CLIENT_ID`
 - `get_secret` no longer leaks secret values into `os.environ`
 - GCP module replaced `print()` error output with proper `logging`
+
+## [0.0.1rc2] - 2024-11-23
+
+README changes only.
+
+## [0.0.1rc1] - 2024-11-23
+
+First published prerelease.
+
+### Added
+- Azure Key Vault, AWS Secrets Manager, and Google Secret Manager backends
+- In-memory caching with configurable TTL
+- Singleton `SecretKeeper` with convenience methods for OpenAI, Anthropic, and Gemini
+- Extensible `SecretManagerPlugin` base class for custom backends
