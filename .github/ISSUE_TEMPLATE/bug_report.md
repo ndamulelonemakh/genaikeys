@@ -33,7 +33,7 @@ Paste any error messages or tracebacks here
 
 - OS: [e.g. Ubuntu 22.04, macOS 14]
 - Python version: [e.g. 3.12]
-- genaikeys version: [e.g. 1.0.0]
+- genaikeys version: [e.g. 0.1.0rc6]
 - Cloud provider: [Azure / AWS / GCP]
 - Installation extras: [e.g. `pip install genaikeys[aws]`]
 
